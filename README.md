@@ -1,7 +1,38 @@
 # 타르코프 도서관 · 내 위치 찾기
 
-[타르코프 도서관](https://eftlibrary.com)의 라이브맵과 연동하는 Windows x64 앱입니다. 게임이 생성한 스크린샷과 로그에서 위치·맵·레이드 상태를 감지해 웹 지도에 표시합니다.
+[타르코프 도서관](https://eftlibrary.com)의 라이브 맵과 연동하는 **Windows x64 데스크톱 프로그램**입니다. C# · .NET 10 · WPF로 만들었으며, 현재 프로젝트 제품 버전은 **4.0.0**, 앱·파일 표시 버전은 **4.0.0.2**입니다.
 
-[최신 버전 다운로드](https://github.com/eft-library/eft-library-where-am-i/releases/latest)
+게임이 생성한 스크린샷 파일명의 좌표와 application/output 로그의 맵·레이드 시작·타이머 기준을 백엔드로 전달합니다. 사용자 확인 후 실행 중에는 자동으로 감지하며, 게임의 실행 파일과 로그는 수정하지 않습니다.
+
+[배포 파일](https://github.com/eft-library/eft-library-where-am-i/releases) · [로그 검증 샘플](tests/fixtures/raid-logs/README.md)
+
+## 주요 기능
+
+- 스크린샷에 담긴 위치 좌표를 웹 라이브맵에 표시
+- 로그에서 맵·레이드 상태를 감지하고 웹 지도와 타이머 갱신
+- 트레이에서 백그라운드 실행, 선택 시 오래된 스크린샷 정리
+
+## 설치와 사용
+
+1. GitHub Releases에서 Windows x64 ZIP을 받아 새 폴더에 압축을 풉니다.
+2. `where-am-i.exe`를 실행하고 EFT Library 계정 이메일로 **사용자 확인**을 진행합니다.
+3. 스크린샷·로그 카드에서 자동으로 찾은 경로와 감지 상태를 확인합니다. 찾지 못하면 각 카드 상단의 폴더 선택 버튼으로 지정합니다.
+4. 웹의 내 위치 찾기 지도를 열고, 지도 자동 전환이 필요하면 웹에서 해당 기능을 켭니다.
+5. 게임 자체 스크린샷 기능으로 촬영하면 좌표를 전송합니다. 로그에 맵 로딩·시작·타이머가 기록되면 레이드 상태도 전송합니다.
+
+배포 스크립트로 만든 패키지는 .NET 런타임을 포함하므로 사용자 PC에 별도 .NET 설치가 필요하지 않습니다. 소스에서 실행·빌드하려면 SDK가 필요합니다.
+
+**감지 시작·중지 버튼은 없습니다.** 사용자 확인 후 자동 감지를 시작하고, 프로그램을 종료하면 파일 감시와 진행 중 요청을 취소합니다. 예전 설정에 감지 중지가 저장돼 있어도 자동 시작합니다.
+
+### 폴더를 직접 선택할 때
+
+| 구분                     | 경로 예시                                                             |
+| ------------------------ | --------------------------------------------------------------------- |
+| 게임 스크린샷            | `C:\Users\사용자명\Documents\Escape from Tarkov\Screenshots`          |
+| OneDrive 문서의 스크린샷 | `C:\Users\사용자명\OneDrive\Documents\Escape from Tarkov\Screenshots` |
+| BSG 설치의 로그          | `C:\Battlestate Games\EFT\Logs`                                       |
+| Steam 설치의 로그        | `D:\SteamLibrary\steamapps\common\Escape from Tarkov\build\Logs`      |
+
+설치 드라이브와 위치는 사용자마다 다릅니다. 게임 설치 폴더를 열어 `Logs` 또는 `build\Logs`를 찾으세요. 안에 `log_날짜_시간_...` 폴더들이 보이면 **개별 실행 폴더 대신 상위 `Logs`를 선택**합니다. 아직 없다면 게임을 한 번 실행한 뒤 다시 확인합니다.
 
 [개발 기록 · Velog](https://velog.io/@poeynus)
